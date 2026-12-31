@@ -1684,7 +1684,6 @@ onSnapshot(wishesQuery, snapshot => {
     if (!slideshowStarted) {
       showWaitingState("Chưa có lời chúc được duyệt...");
     }
-  } else {
   }
 
   if (!slideshowStarted) {
@@ -1715,7 +1714,6 @@ onSnapshot(wishesQuery, snapshot => {
     wishes = incoming;
   } catch (err) {
     console.error("Wishes snapshot runtime error:", err);
-    const runtimeLabel = err?.name ? `${err.name}` : "RUNTIME ERROR";
     showWaitingState("Không thể xử lý danh sách lời chúc.");
   }
 }, error => {
