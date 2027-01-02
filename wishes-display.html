@@ -1344,6 +1344,7 @@ html,body{
     <span class="kiosk-sep">·</span>
     <span id="wakeStatus">ĐANG KIỂM TRA MÀN HÌNH</span>
     <button id="speechToggle" type="button" aria-pressed="false">BẬT ĐỌC</button>
+    <select id="speechVoiceSelect" aria-label="Chọn giọng đọc" title="Chọn giọng đọc"><option value="">Đang tải giọng đọc…</option></select>
     <button id="speechReplay" type="button">ĐỌC LẠI</button>
     <button id="exitKiosk" type="button">THOÁT</button>
   </div>
@@ -1445,6 +1446,22 @@ let speechSequence = 0;
 function loadVietnameseVoices() {
   if (!("speechSynthesis" in window)) return;
   speechVoices = window.speechSynthesis.getVoices() || [];
+  const voiceSelect = document.getElementById("speechVoiceSelect");
+  if (!voiceSelect) return;
+  const previous = voiceSelect.value || localStorage.getItem("weddingSpeechVoice") || "";
+  const viVoices = speechVoices.filter(v => /^vi(-|_)/i.test(v.lang) || /vietnam/i.test(v.name));
+  voiceSelect.innerHTML = "";
+  if (!viVoices.length) {
+    voiceSelect.add(new Option("Không có giọng tiếng Việt", ""));
+    return;
+  }
+  voiceSelect.add(new Option("Tự động chọn giọng", ""));
+  viVoices.forEach((voice, index) => {
+    const key = voice.voiceURI || voice.name;
+    voiceSelect.add(new Option(voice.name + " · " + voice.lang, key));
+  });
+  if ([...voiceSelect.options].some(option => option.value === previous)) voiceSelect.value = previous;
+  else voiceSelect.value = "";
 }
 if ("speechSynthesis" in window) {
   loadVietnameseVoices();
@@ -1471,8 +1488,10 @@ function speakCurrentWish() {
     name ? "Lời chúc từ " + name + ". " + body : body
   );
   const viVoices = speechVoices.filter(v => /^vi(-|_)/i.test(v.lang) || /vietnam/i.test(v.name));
-  // Prefer a Vietnamese male voice when the device exposes one; otherwise use a Vietnamese voice.
-  const viVoice = viVoices.find(v => /male|nam|man|huy|minh|an/i.test(v.name)) || viVoices[0];
+  const selectedVoiceKey = document.getElementById("speechVoiceSelect")?.value || "";
+  const viVoice = (selectedVoiceKey && viVoices.find(v => (v.voiceURI || v.name) === selectedVoiceKey))
+    || viVoices.find(v => /male|nam|man|huy|minh/i.test(v.name))
+    || viVoices[0];
   if (viVoice) utterance.voice = viVoice;
   utterance.lang = viVoice?.lang || "vi-VN";
   utterance.rate = 0.88;
@@ -1504,6 +1523,11 @@ function updateSpeechControls() {
 
 const speechToggle = document.getElementById("speechToggle");
 const speechReplay = document.getElementById("speechReplay");
+const speechVoiceSelect = document.getElementById("speechVoiceSelect");
+speechVoiceSelect?.addEventListener("change", () => {
+  localStorage.setItem("weddingSpeechVoice", speechVoiceSelect.value);
+  if (speechEnabled) speakCurrentWish();
+});
 speechToggle?.addEventListener("click", () => {
   if (!("speechSynthesis" in window)) {
     speechToggle.textContent = "KHÔNG HỖ TRỢ";
