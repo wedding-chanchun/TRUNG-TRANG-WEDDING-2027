@@ -522,24 +522,21 @@
       newPage.style.display = 'block';
       newPage.style.zIndex = '3';
       oldPage.style.zIndex = '2';
-      newPage.style.transform = direction > 0 ? 'translateX(5%)' : 'translateX(-5%)';
-      newPage.style.opacity = '0.72';
+      newPage.style.transform = direction > 0 ? 'rotateY(180deg)' : 'rotateY(-180deg)';
       newPage.setAttribute('aria-hidden','false');
       oldPage.setAttribute('aria-hidden','true');
       void newPage.offsetWidth;
       requestAnimationFrame(() => {
-        oldPage.style.transform = direction > 0 ? 'translateX(-2%)' : 'translateX(2%)';
-        oldPage.style.opacity = '0.82';
-        newPage.style.transform = 'translateX(0)';
-        newPage.style.opacity = '1';
+        oldPage.style.transform = direction > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+        newPage.style.transform = 'rotateY(0deg)';
       });
       window.setTimeout(() => {
         oldPage.classList.remove('is-current');
         oldPage.style.display = 'none';
-        oldPage.style.transform = '';\n        oldPage.style.opacity = '';
+        oldPage.style.transform = '';
         oldPage.style.zIndex = '';
         newPage.classList.add('is-current');
-        newPage.style.transform = '';\n        newPage.style.opacity = '';
+        newPage.style.transform = '';
         newPage.style.zIndex = '';
         currentBookPage = nextIndex;
         pageTurning = false;
