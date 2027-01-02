@@ -5468,3 +5468,41 @@ body.invitation-opened{overflow:hidden!important}
   .invitation-cover .cover__name--trang{margin-top:9px !important}
   .invitation-cover .cover__card h1 .cover__amp{font-size:39px !important}
 }
+
+
+/* Wedding utility actions: calendar + share */
+.invitation-actions{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px auto 0;
+}
+.invitation-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:13px 18px;
+  border-radius:999px;
+  text-decoration:none;
+  cursor:pointer;
+  font:600 9px/1.25 var(--sans);
+  letter-spacing:.12em;
+  color:var(--rose-dark);
+  border:1px solid rgba(128,80,82,.38);
+  background:rgba(255,255,255,.72);
+  transition:background .2s ease,transform .2s ease;
+}
+.invitation-action:hover{background:#fff;transform:translateY(-1px)}
+.invitation-action-note{
+  min-height:16px;
+  margin:8px auto 0;
+  color:var(--rose-dark);
+  font:500 10px/1.5 var(--sans);
+}
+@media(max-width:700px){
+  .invitation-actions{gap:8px}
+  .invitation-action{width:min(100%,250px);font-size:8px}
+}
