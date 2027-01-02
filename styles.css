@@ -5429,3 +5429,42 @@ body.invitation-opened{overflow:hidden!important}
   color:#694b4d !important;
   text-shadow:0 1px 2px rgba(255,246,240,.9) !important;
 }
+
+
+/* COVER NAMES — softer, warmer and more legible */
+.invitation-cover .cover__card h1.cover__names{
+  color:#70464b !important;
+  font-family:"Cormorant Garamond",Georgia,serif !important;
+  font-size:clamp(43px,8.8vw,66px) !important;
+  font-weight:500 !important;
+  line-height:1.02 !important;
+  letter-spacing:.012em !important;
+  text-shadow:0 1px 1px rgba(255,249,244,.72),0 3px 12px rgba(93,55,58,.12) !important;
+}
+.invitation-cover .cover__name{
+  color:#70464b !important;
+  font-weight:500 !important;
+  letter-spacing:.012em !important;
+}
+.invitation-cover .cover__name--trung{margin-bottom:11px !important}
+.invitation-cover .cover__name--trang{margin-top:10px !important}
+.invitation-cover .cover__card h1 .cover__amp{
+  color:#b66f7d !important;
+  font-family:"Allura",cursive !important;
+  font-weight:400 !important;
+  font-size:clamp(37px,6vw,52px) !important;
+  line-height:.72 !important;
+  text-shadow:0 1px 5px rgba(255,249,244,.8) !important;
+}
+@media(max-width:700px){
+  .invitation-cover .cover__content{width:84vw !important}
+  .invitation-cover .cover__card h1.cover__names{
+    font-size:clamp(42px,10.4vw,51px) !important;
+    line-height:1.04 !important;
+    letter-spacing:0 !important;
+  }
+  .invitation-cover .cover__name{letter-spacing:0 !important}
+  .invitation-cover .cover__name--trung{margin-bottom:10px !important}
+  .invitation-cover .cover__name--trang{margin-top:9px !important}
+  .invitation-cover .cover__card h1 .cover__amp{font-size:39px !important}
+}
