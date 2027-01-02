@@ -5126,3 +5126,87 @@ body.invitation-opened{overflow:hidden!important}
 @media(min-width:800px){.wedding-book__stage{inset:24px 0 82px}.wedding-book .book-page{width:min(900px,calc(100% - 80px));left:50%;transform-origin:left center;translate:-50% 0;border:1px solid rgba(120,88,82,.12);box-shadow:0 16px 60px rgba(75,48,45,.12)}.book-controls{bottom:18px}}
 @media(max-width:700px){.wedding-book__stage{inset:0 0 62px}.book-controls{min-height:49px}.book-controls__button{width:36px;height:36px;flex-basis:36px}.book-controls__hint{font-size:7px;letter-spacing:.09em}}
 @media(prefers-reduced-motion:reduce){.wedding-book .book-page{transition:none!important}}
+
+
+/* ---------- WEDDING HERO COUNTDOWN ---------- */
+.wedding-page .hero h1{
+  position:relative;
+  margin-top:20px;
+  margin-bottom:17px;
+  color:#563b39;
+  font-size:clamp(34px,8.3vw,66px);
+  line-height:1.02;
+  letter-spacing:.035em;
+  text-shadow:0 2px 14px rgba(255,250,244,.7);
+}
+.wedding-page .hero h1 span{
+  display:block;
+  padding:2px 0;
+}
+.wedding-page .hero h1 em{
+  display:block;
+  margin:5px 0 4px;
+  color:#ae6878;
+  font-family:Georgia,serif;
+  font-size:.62em;
+  font-weight:400;
+}
+.hero-countdown{
+  width:min(390px,88%);
+  margin:20px auto 0;
+  padding:12px 14px 10px;
+  border:1px solid rgba(151,105,100,.38);
+  border-radius:4px;
+  background:linear-gradient(135deg,rgba(255,251,246,.72),rgba(255,245,241,.48));
+  box-shadow:0 5px 22px rgba(105,67,62,.07),inset 0 0 0 3px rgba(255,255,255,.34);
+  color:#785354;
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+.hero-countdown__heading{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#a56573;
+  font:500 8px/1.4 Montserrat,Arial,sans-serif;
+  letter-spacing:.2em;
+}
+.hero-countdown__heading span{font:16px/1 Georgia,serif;color:#b46c7b}
+.hero-countdown__grid{
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:4px;
+  margin:9px 0 7px;
+}
+.hero-countdown__unit{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center;gap:3px}
+.hero-countdown__unit strong{
+  color:#694849;
+  font:400 clamp(21px,5.6vw,30px)/1 Georgia,'Times New Roman',serif;
+  font-variant-numeric:tabular-nums;
+}
+.hero-countdown__unit span{
+  color:#987b77;
+  font:500 7px/1.3 Montserrat,Arial,sans-serif;
+  letter-spacing:.16em;
+}
+.hero-countdown__grid>i{color:#c18a91;font:normal 11px Georgia,serif}
+.hero-countdown__date{
+  padding-top:7px;
+  border-top:1px solid rgba(151,105,100,.2);
+  text-align:center;
+  color:#997775;
+  font:500 8px/1.4 Montserrat,Arial,sans-serif;
+  letter-spacing:.2em;
+}
+.wedding-page .hero .scroll-cue{margin-top:20px}
+@media(max-width:700px){
+  .wedding-page .hero__content{padding-top:clamp(34px,7vh,65px);padding-bottom:28px}
+  .wedding-page .hero h1{font-size:clamp(34px,8.5vw,48px);margin-top:16px;margin-bottom:12px;line-height:1.04}
+  .wedding-page .hero__subtitle{margin-top:16px}
+  .hero-countdown{margin-top:15px;padding:10px 10px 8px;width:min(350px,88%)}
+  .hero-countdown__heading{font-size:7px;letter-spacing:.16em}
+  .hero-countdown__unit strong{font-size:clamp(20px,5.5vw,25px)}
+  .wedding-page .hero .scroll-cue{margin-top:15px}
+}
