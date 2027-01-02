@@ -67,6 +67,20 @@
       <div class="hero__year">2027</div>
       <div class="hero__date-line">A NEW CHAPTER BEGINS</div>
 
+      <div class="hero-countdown" aria-label="Đếm ngược đến lễ cưới ngày 15 tháng 5 năm 2027">
+        <div class="hero-countdown__heading"><span>♡</span> COUNTING DOWN TO OUR DAY <span>♡</span></div>
+        <div class="hero-countdown__grid" role="timer" aria-live="off">
+          <div class="hero-countdown__unit"><strong id="wedding-days">---</strong><span>NGÀY</span></div>
+          <i aria-hidden="true">✧</i>
+          <div class="hero-countdown__unit"><strong id="wedding-hours">--</strong><span>GIỜ</span></div>
+          <i aria-hidden="true">✧</i>
+          <div class="hero-countdown__unit"><strong id="wedding-minutes">--</strong><span>PHÚT</span></div>
+          <i aria-hidden="true">✧</i>
+          <div class="hero-countdown__unit"><strong id="wedding-seconds">--</strong><span>GIÂY</span></div>
+        </div>
+        <div class="hero-countdown__date">15 · 05 · 2027 &nbsp;—&nbsp; 11:00</div>
+      </div>
+
       <a href="#story" class="scroll-cue">
         <span>SCROLL</span>
         <b>↓</b>
@@ -776,6 +790,32 @@
       }
     });
   });
+</script>
+<script>
+(() => {
+  const target = new Date('2027-05-15T11:00:00+07:00').getTime();
+  const ids = ['wedding-days','wedding-hours','wedding-minutes','wedding-seconds'];
+  const pad = value => String(value).padStart(2,'0');
+  function updateWeddingCountdown(){
+    const remaining = Math.max(0, target - Date.now());
+    const values = [
+      Math.floor(remaining / 86400000),
+      Math.floor((remaining % 86400000) / 3600000),
+      Math.floor((remaining % 3600000) / 60000),
+      Math.floor((remaining % 60000) / 1000)
+    ];
+    ids.forEach((id,index) => {
+      const node = document.getElementById(id);
+      if(node) node.textContent = index === 0 ? String(values[index]) : pad(values[index]);
+    });
+    if(remaining === 0){
+      const heading = document.querySelector('.hero-countdown__heading');
+      if(heading) heading.textContent = 'HÔM NAY LÀ NGÀY CHÚNG MÌNH VỀ CHUNG MỘT NHÀ ♡';
+    }
+  }
+  updateWeddingCountdown();
+  window.setInterval(updateWeddingCountdown,1000);
+})();
 </script>
 </body>
 </html>
