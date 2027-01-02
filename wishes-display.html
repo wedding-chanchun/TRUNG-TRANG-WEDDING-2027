@@ -1343,9 +1343,6 @@ html,body{
 
     <span class="kiosk-sep">·</span>
     <span id="wakeStatus">ĐANG KIỂM TRA MÀN HÌNH</span>
-    <button id="speechToggle" type="button" aria-pressed="false">BẬT ĐỌC</button>
-    <select id="speechVoiceSelect" aria-label="Chọn giọng đọc" title="Chọn giọng đọc"><option value="">Đang tải giọng đọc…</option></select>
-    <button id="speechReplay" type="button">ĐỌC LẠI</button>
     <button id="exitKiosk" type="button">THOÁT</button>
   </div>
 </div>
@@ -1390,7 +1387,6 @@ html,body{
 .kiosk-primary, .kiosk-secondary { min-height: 46px; }
 .kiosk-bar button { min-height: 36px; padding: 8px 10px; }
 .kiosk-bar button:disabled { opacity:.45; }
-#speechToggle[aria-pressed="true"] { background:#6d8978; color:#fff; border-color:#6d8978; }
 
 </style>
 <script type="module">
@@ -1438,111 +1434,6 @@ let currentWishStartedAt = 0;
 let currentWishDeadline = 0;
 let currentWishDuration = DISPLAY_MS;
 let wakeLock = null;
-let speechEnabled = false;
-let speechVoices = [];
-let activeUtterance = null;
-let speechSequence = 0;
-
-function loadVietnameseVoices() {
-  if (!("speechSynthesis" in window)) return;
-  speechVoices = window.speechSynthesis.getVoices() || [];
-  const voiceSelect = document.getElementById("speechVoiceSelect");
-  if (!voiceSelect) return;
-  const previous = voiceSelect.value || localStorage.getItem("weddingSpeechVoice") || "";
-  const viVoices = speechVoices.filter(v => /^vi(-|_)/i.test(v.lang) || /vietnam/i.test(v.name));
-  voiceSelect.innerHTML = "";
-  if (!viVoices.length) {
-    voiceSelect.add(new Option("Không có giọng tiếng Việt", ""));
-    return;
-  }
-  voiceSelect.add(new Option("Tự động chọn giọng", ""));
-  viVoices.forEach((voice, index) => {
-    const key = voice.voiceURI || voice.name;
-    voiceSelect.add(new Option(voice.name + " · " + voice.lang, key));
-  });
-  if ([...voiceSelect.options].some(option => option.value === previous)) voiceSelect.value = previous;
-  else voiceSelect.value = "";
-}
-if ("speechSynthesis" in window) {
-  loadVietnameseVoices();
-  window.speechSynthesis.addEventListener?.("voiceschanged", loadVietnameseVoices);
-}
-
-function stopWishSpeech() {
-  speechSequence += 1;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  activeUtterance = null;
-}
-
-function speakCurrentWish() {
-  if (!speechEnabled || !("speechSynthesis" in window) || !displayQueue.length) return;
-  stopWishSpeech();
-  const token = speechSequence;
-  const wish = displayQueue[currentIndex];
-  if (!wish) return;
-  const name = String(wish.displayName || wish.name || "").trim();
-  const body = String(wish.displayMessage || wish.message || "").trim();
-  if (!body) return;
-
-  const utterance = new SpeechSynthesisUtterance(
-    name ? "Lời chúc từ " + name + ". " + body : body
-  );
-  const viVoices = speechVoices.filter(v => /^vi(-|_)/i.test(v.lang) || /vietnam/i.test(v.name));
-  const selectedVoiceKey = document.getElementById("speechVoiceSelect")?.value || "";
-  const viVoice = (selectedVoiceKey && viVoices.find(v => (v.voiceURI || v.name) === selectedVoiceKey))
-    || viVoices.find(v => /male|nam|man|huy|minh/i.test(v.name))
-    || viVoices[0];
-  if (viVoice) utterance.voice = viVoice;
-  utterance.lang = viVoice?.lang || "vi-VN";
-  utterance.rate = 0.88;
-  utterance.pitch = 0.88;
-  activeUtterance = utterance;
-  utterance.onend = () => {
-    if (token !== speechSequence || !speechEnabled || !slideshowStarted) return;
-    // If the spoken message runs longer than the estimate, let it finish first.
-    if (Date.now() + 500 > currentWishDeadline) {
-      currentWishDeadline = Date.now() + 500;
-      scheduleNextWish();
-    }
-  };
-  utterance.onerror = (event) => {
-    console.warn("Speech synthesis error:", event.error);
-  };
-  window.speechSynthesis.speak(utterance);
-}
-
-function updateSpeechControls() {
-  const toggle = document.getElementById("speechToggle");
-  const replay = document.getElementById("speechReplay");
-  if (toggle) {
-    toggle.textContent = speechEnabled ? "TẮT ĐỌC" : "BẬT ĐỌC";
-    toggle.setAttribute("aria-pressed", String(speechEnabled));
-  }
-  if (replay) replay.disabled = !speechEnabled;
-}
-
-const speechToggle = document.getElementById("speechToggle");
-const speechReplay = document.getElementById("speechReplay");
-const speechVoiceSelect = document.getElementById("speechVoiceSelect");
-speechVoiceSelect?.addEventListener("change", () => {
-  localStorage.setItem("weddingSpeechVoice", speechVoiceSelect.value);
-  if (speechEnabled) speakCurrentWish();
-});
-speechToggle?.addEventListener("click", () => {
-  if (!("speechSynthesis" in window)) {
-    speechToggle.textContent = "KHÔNG HỖ TRỢ";
-    return;
-  }
-  speechEnabled = !speechEnabled;
-  if (speechEnabled) speakCurrentWish();
-  else stopWishSpeech();
-  updateSpeechControls();
-});
-speechReplay?.addEventListener("click", () => {
-  if (speechEnabled) speakCurrentWish();
-});
-updateSpeechControls();
-
 /*
   QUY TẮC TRÌNH CHIẾU — TRUNG × TRANG
   1. Chỉ lời chúc đã được Admin duyệt mới được chiếu.
@@ -1637,10 +1528,6 @@ function showWish(index) {
     timeEl.textContent = formatTime(wish.createdAt);
 
     requestAnimationFrame(() => fitWishMessage());
-    if (speechEnabled) {
-      // Let the page-turn animation settle before speaking the new wish.
-      window.setTimeout(speakCurrentWish, 480);
-    }
   };
 
   // Lời đầu tiên hiện bình thường. Các lời sau chuyển bằng hiệu ứng lật trang.
@@ -1668,10 +1555,7 @@ function showWish(index) {
   }
 
   const plainText = String(wish.displayMessage || wish.message || "");
-  const wordCount = plainText.trim() ? plainText.trim().split(/\\s+/).length : 0;
-  // Chế độ đọc tiếng Việt cần đủ thời gian; giới hạn 60 giây mỗi lời.
-  const estimatedSpeechMs = Math.ceil(wordCount / 2.7 * 1000) + 2200;
-  currentWishDuration = Math.min(60000, Math.max(DISPLAY_MS, speechEnabled ? estimatedSpeechMs : 6500 + plainText.trim().length * 42));
+  currentWishDuration = Math.max(DISPLAY_MS, 6500 + plainText.trim().length * 42);
   currentWishStartedAt = Date.now();
   currentWishDeadline = currentWishStartedAt + currentWishDuration;
   progress.style.width = "0%";
