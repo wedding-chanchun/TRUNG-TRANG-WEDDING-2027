@@ -1470,12 +1470,13 @@ function speakCurrentWish() {
   const utterance = new SpeechSynthesisUtterance(
     name ? "Lời chúc từ " + name + ". " + body : body
   );
-  const viVoice = speechVoices.find(v => /^vi(-|_)/i.test(v.lang)) ||
-                  speechVoices.find(v => /vietnam/i.test(v.name));
+  const viVoices = speechVoices.filter(v => /^vi(-|_)/i.test(v.lang) || /vietnam/i.test(v.name));
+  // Prefer a Vietnamese male voice when the device exposes one; otherwise use a Vietnamese voice.
+  const viVoice = viVoices.find(v => /male|nam|man|huy|minh|an/i.test(v.name)) || viVoices[0];
   if (viVoice) utterance.voice = viVoice;
   utterance.lang = viVoice?.lang || "vi-VN";
   utterance.rate = 0.88;
-  utterance.pitch = 1.04;
+  utterance.pitch = 0.88;
   activeUtterance = utterance;
   utterance.onend = () => {
     if (token !== speechSequence || !speechEnabled || !slideshowStarted) return;
