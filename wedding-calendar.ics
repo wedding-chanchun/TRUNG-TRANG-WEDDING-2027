@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Thanh Trung Nhat Trang//Wedding 2027//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:thanhtrung-nhattrang-ceremony-20270515@wedding
+DTSTAMP:20270102T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20270515T110000
+DTEND;TZID=Asia/Ho_Chi_Minh:20270515T120000
+SUMMARY:Lễ cưới — Thành Trung & Nhật Trang
+LOCATION:THE OPERA Wedding & Convention Center\, Lô 18A Lê Hồng Phong\, Kiều Sơn\, Hải An\, Hải Phòng
+DESCRIPTION:Trân trọng kính mời bạn đến chung vui cùng Thành Trung & Nhật Trang.
+END:VEVENT
+BEGIN:VEVENT
+UID:thanhtrung-nhattrang-reception-20270515@wedding
+DTSTAMP:20270102T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20270515T180000
+DTEND;TZID=Asia/Ho_Chi_Minh:20270515T210000
+SUMMARY:Tiệc cưới — Thành Trung & Nhật Trang
+LOCATION:THE OPERA Wedding & Convention Center\, Lô 18A Lê Hồng Phong\, Kiều Sơn\, Hải An\, Hải Phòng
+DESCRIPTION:Trân trọng kính mời bạn đến chung vui cùng Thành Trung & Nhật Trang.
+END:VEVENT
+BEGIN:VTIMEZONE
+TZID:Asia/Ho_Chi_Minh
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0700
+TZOFFSETTO:+0700
+TZNAME:ICT
+END:STANDARD
+END:VTIMEZONE
+END:VCALENDAR
