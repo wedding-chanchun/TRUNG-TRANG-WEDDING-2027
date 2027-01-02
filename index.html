@@ -9,46 +9,35 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">\n  <link rel="stylesheet" href="cover-redesign.css">
 </head>
 
 <body>
-  <section class="invitation-cover" id="invitationCover" aria-label="Mở thiệp cưới">
-    <div class="cover__backdrop" aria-hidden="true"></div>
-
-    <div class="cover__card" id="openInvitation" role="button" tabindex="0" aria-label="Nhấn để mở thiệp" aria-expanded="false" aria-controls="weddingPage">
-      <img
-        class="cover__artwork"
-        src="assets/images/wedding-cover-concept.jpg"
-        alt="Thiệp cưới Thành Trung & Nhật Trang"
-        fetchpriority="high"
-        decoding="async">
-
-      <div class="cover__content">
-        <!-- V11: balanced typography + heart-shaped opening control -->
-        <p class="cover__eyebrow">WEDDING INVITATION</p>
-        <p class="cover__small">TRÂN TRỌNG KÍNH MỜI</p>
-        <h1 class="cover__names">
-          <span class="cover__name cover__name--trung">Thành Trung</span>
-          <em class="cover__amp">&amp;</em>
-          <span class="cover__name cover__name--trang">Nhật Trang</span>
-        </h1>
-        <div class="cover__line" aria-hidden="true"></div>
-        <p class="cover__year">2027</p>
-        <div class="cover-countdown" aria-label="Đếm ngược đến lễ cưới ngày 15 tháng 5 năm 2027">
-          <div class="cover-countdown__label"><span>✧</span> ĐẾM NGƯỢC ĐẾN NGÀY HẠNH PHÚC <span>✧</span></div>
-          <div class="cover-countdown__grid" role="timer" aria-live="off">
-            <div><strong id="wedding-days">---</strong><small>NGÀY</small></div><i>·</i>
-            <div><strong id="wedding-hours">--</strong><small>GIỜ</small></div><i>·</i>
-            <div><strong id="wedding-minutes">--</strong><small>PHÚT</small></div><i>·</i>
-            <div><strong id="wedding-seconds">--</strong><small>GIÂY</small></div>
+  <section class="invitation-cover cover-v2" id="invitationCover" aria-label="Mở thiệp cưới">
+    <div class="cover-v2__ambient" aria-hidden="true"></div>
+    <div class="cover-v2__card" id="openInvitation" role="button" tabindex="0" aria-label="Nhấn để mở thiệp" aria-expanded="false" aria-controls="weddingPage">
+      <img class="cover-v2__art" src="assets/images/wedding-cover-concept.jpg" alt="" fetchpriority="high" decoding="async">
+      <div class="cover-v2__veil" aria-hidden="true"></div>
+      <div class="cover-v2__inner">
+        <div class="cover-v2__countdown">
+          <p class="cover-v2__countdown-label">✧ ĐẾM NGƯỢC ĐẾN NGÀY HẠNH PHÚC ✧</p>
+          <div class="cover-v2__timer" role="timer" aria-live="off">
+            <span><strong id="wedding-days">---</strong><small>NGÀY</small></span>
+            <i>·</i><span><strong id="wedding-hours">--</strong><small>GIỜ</small></span>
+            <i>·</i><span><strong id="wedding-minutes">--</strong><small>PHÚT</small></span>
+            <i>·</i><span><strong id="wedding-seconds">--</strong><small>GIÂY</small></span>
           </div>
         </div>
-        <button class="cover__button" type="button" aria-label="Mở thiệp">
-          <span class="cover__button-label">MỞ THIỆP</span>
-          <span class="cover__button-heart" aria-hidden="true">♡</span>
+        <div class="cover-v2__names">
+          <p class="cover-v2__eyebrow">WEDDING INVITATION</p>
+          <p class="cover-v2__small">TRÂN TRỌNG KÍNH MỜI</p>
+          <h1><span>Thành Trung</span><em>&amp;</em><span>Nhật Trang</span></h1>
+          <p class="cover-v2__year">2027</p>
+        </div>
+        <button class="cover-v2__button" type="button" tabindex="-1" aria-label="Mở thiệp">
+          <span>MỞ THIỆP</span><b aria-hidden="true">♡</b>
         </button>
-        <p class="cover__hint">CHẠM ĐỂ MỞ</p>
+        <p class="cover-v2__hint">CHẠM ĐỂ MỞ</p>
       </div>
     </div>
   </section>
