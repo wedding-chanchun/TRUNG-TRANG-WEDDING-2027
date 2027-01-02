@@ -5358,3 +5358,25 @@ body.invitation-opened{overflow:hidden!important}
   .invitation-cover .cover-countdown__grid>div{min-width:33px !important}
   .invitation-cover .cover-countdown__grid strong{font-size:21px !important}
 }
+
+
+/* COUNTDOWN — transparent finish, preserve legibility over artwork */
+.invitation-cover .cover-countdown{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:7px 10px !important;
+}
+.invitation-cover .cover-countdown__label{
+  color:#69454b !important;
+  text-shadow:0 1px 5px rgba(255,249,244,.95),0 0 9px rgba(255,249,244,.85) !important;
+}
+.invitation-cover .cover-countdown__grid strong{
+  color:#50383a !important;
+  text-shadow:0 1px 5px rgba(255,249,244,.95),0 0 9px rgba(255,249,244,.8) !important;
+}
+.invitation-cover .cover-countdown__grid small,
+.invitation-cover .cover-countdown__grid>i{
+  text-shadow:0 1px 5px rgba(255,249,244,.95) !important;
+}
