@@ -1385,13 +1385,13 @@ let currentIndex = 0;
 let timer = null;
 let slideshowStarted = false;
 let animationFrame = null;
+const DISPLAY_MS = 7000; // Thời lượng cơ bản cho lời chúc ngắn
+const MAX_DISPLAY_WISHES = 100;
+
 let currentWishStartedAt = 0;
 let currentWishDeadline = 0;
 let currentWishDuration = DISPLAY_MS;
 let wakeLock = null;
-
-const DISPLAY_MS = 7000; // Thời lượng cơ bản cho lời chúc ngắn
-const MAX_DISPLAY_WISHES = 100;
 
 /*
   QUY TẮC TRÌNH CHIẾU — TRUNG × TRANG
