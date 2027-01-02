@@ -5405,3 +5405,27 @@ body.invitation-opened{overflow:hidden!important}
     width:min(360px,76%) !important;
   }
 }
+
+
+/* COUNTDOWN FINAL FIX — remove inherited glass blur completely */
+.invitation-cover .cover-countdown{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+.invitation-cover .cover-countdown__label{
+  color:#573b40 !important;
+  text-shadow:0 1px 2px rgba(255,246,240,.9) !important;
+}
+.invitation-cover .cover-countdown__grid strong{
+  color:#493235 !important;
+  text-shadow:0 1px 2px rgba(255,246,240,.9) !important;
+}
+.invitation-cover .cover-countdown__grid small{
+  color:#694b4d !important;
+  text-shadow:0 1px 2px rgba(255,246,240,.9) !important;
+}
