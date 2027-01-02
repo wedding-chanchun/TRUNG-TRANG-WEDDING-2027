@@ -5124,18 +5124,3 @@ body.invitation-opened{overflow:hidden!important}
 @media(min-width:800px){.wedding-book__stage{inset:24px 0 82px}.wedding-book .book-page{width:min(900px,calc(100% - 80px));left:50%;transform-origin:left center;translate:-50% 0;border:1px solid rgba(120,88,82,.12);box-shadow:0 16px 60px rgba(75,48,45,.12)}.book-controls{bottom:18px}}
 @media(max-width:700px){.wedding-book__stage{inset:0 0 62px}.book-controls{min-height:49px}.book-controls__button{width:36px;height:36px;flex-basis:36px}.book-controls__hint{font-size:7px;letter-spacing:.09em}}
 @media(prefers-reduced-motion:reduce){.wedding-book .book-page{transition:none!important}}
-
-
-/* SAFARI FIX: keep page content readable during page changes.
-   Avoid rotateY(180deg) on the whole page, which mirrored text/media on iOS. */
-.wedding-book .book-page{
-  transform-origin:center center!important;
-  backface-visibility:visible!important;
-  -webkit-backface-visibility:visible!important;
-  transition:transform .48s cubic-bezier(.22,.61,.36,1),opacity .48s ease,box-shadow .48s ease!important;
-  will-change:transform,opacity;
-}
-.wedding-book .book-page.is-current{
-  transform:translateX(0)!important;
-  opacity:1;
-}
