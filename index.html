@@ -244,7 +244,7 @@
           </p>
 
           <p>
-            Ngày 15 tháng 5 năm 2027,
+            Ngày <span data-wedding-date-long>15 tháng 5 năm 2027</span>,
             chúng mình sẽ bước sang một chương mới.
           </p>
 
@@ -274,13 +274,13 @@
       <div class="save-date__inner">
         <p class="eyebrow light">SAVE THE DATE</p>
             <div class="save-date__date">
-          <span class="save-date__day">15</span>
+          <span class="save-date__day" data-date-day>15</span>
           <span class="save-date__slash">·</span>
-          <span class="save-date__month">05</span>
+          <span class="save-date__month" data-date-month>05</span>
           <span class="save-date__slash">·</span>
-          <span class="save-date__year">2027</span>
+          <span class="save-date__year" data-date-year>2027</span>
         </div>
-        <p class="save-date__weekday">SATURDAY</p>
+        <p class="save-date__weekday" data-date-weekday>SATURDAY</p>
         <img class="divider divider--light" src="assets/images/divider.png" alt="">
         <p class="save-date__line">A new chapter begins ♡</p>
 
@@ -288,12 +288,12 @@
           <article>
             <span>01</span>
             <strong>THỜI GIAN LỄ CƯỚI</strong>
-            <small>11:00 · 15.05.2027</small>
+            <small data-ceremony-label>11:00 · 15.05.2027</small>
           </article>
           <article>
             <span>02</span>
             <strong>THỜI GIAN TIỆC CƯỚI</strong>
-            <small>18:00 · 15.05.2027</small>
+            <small data-reception-label>18:00 · 15.05.2027</small>
           </article>
         </div>
       </div>
@@ -319,13 +319,13 @@
           <p class="location__lead">Nơi chúng ta sẽ cùng nhau<br>viết tiếp một ngày thật đẹp.</p>
           <div class="location__rule"></div>
           <div class="location__venue">
-            <h3>THE OPERA</h3>
-            <p class="location__venue-sub">Wedding &amp; Convention Center</p>
-            <p class="location__address">Lô 18A Lê Hồng Phong<br>Kiều Sơn, Hải An, Hải Phòng</p>
+            <h3 data-venue>THE OPERA</h3>
+            <p class="location__venue-sub" data-venue-sub>Wedding &amp; Convention Center</p>
+            <p class="location__address" data-address>Lô 18A Lê Hồng Phong<br>Kiều Sơn, Hải An, Hải Phòng</p>
           </div>
-          <a class="soft-button location__map-button" href="https://maps.app.goo.gl/MX1ZEyhaJVYMQF8VA?g_st=ic" target="_blank" rel="noopener noreferrer">📍 MỞ BẢN ĐỒ <span>→</span></a>
+          <a class="soft-button location__map-button" data-map-link href="https://maps.app.goo.gl/MX1ZEyhaJVYMQF8VA?g_st=ic" target="_blank" rel="noopener noreferrer">📍 MỞ BẢN ĐỒ <span>→</span></a>
           <div class="invitation-actions" aria-label="Tiện ích thiệp cưới">
-            <a class="soft-button invitation-action" href="wedding-calendar.ics" download>♡ LƯU LỊCH CƯỚI</a>
+            <a class="soft-button invitation-action" href="wedding-calendar.ics" download id="downloadWeddingCalendar">♡ LƯU LỊCH CƯỚI</a>
             <button class="soft-button invitation-action" id="shareInvitation" type="button">↗ CHIA SẺ THIỆP</button>
           </div>
           <p class="invitation-action-note" id="shareInvitationStatus" aria-live="polite"></p>
@@ -348,7 +348,7 @@
         <div class="thankyou-video__invitation">
           <p class="thankyou-video__invitation-label">LỜI MỜI TỪ CHÚNG MÌNH</p>
           <div class="thankyou-video__embed">
-            <iframe src="https://www.youtube-nocookie.com/embed/LG5hQJsO8k0?rel=0" title="Video lời mời gửi lời chúc cho Trung và Trang" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe data-wedding-video src="https://www.youtube-nocookie.com/embed/LG5hQJsO8k0?rel=0" title="Video lời mời gửi lời chúc cho Trung và Trang" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <p class="thankyou-video__invitation-caption">Dành một chút thời gian xem lời mời nhỏ của chúng mình nhé.</p>
         </div>
@@ -793,7 +793,7 @@
 </script>
 <script>
 (() => {
-  const target = new Date('2027-05-15T11:00:00+07:00').getTime();
+  let target = new Date('2027-05-15T11:00:00+07:00').getTime();
   const ids = ['wedding-days','wedding-hours','wedding-minutes','wedding-seconds'];
   const pad = value => String(value).padStart(2,'0');
   function updateWeddingCountdown(){
@@ -827,7 +827,7 @@
   button.addEventListener('click', async () => {
     const payload = {
       title: 'Thành Trung & Nhật Trang — Wedding 2027',
-      text: 'Trân trọng kính mời bạn đến chung vui cùng Thành Trung & Nhật Trang ngày 15.05.2027.',
+      text: 'Trân trọng kính mời bạn đến chung vui cùng Thành Trung & Nhật Trang. Thông tin chi tiết trong thiệp.',
       url: window.location.href
     };
     try {
@@ -847,5 +847,25 @@
 })();
 </script>
 </script>
-</body>
+
+<script type="module">
+import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import{getFirestore,doc,getDoc}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEhO4AfoDy0Q",authDomain:"trung-trang-wedding-2027.firebaseapp.com",projectId:"trung-trang-wedding-2027",storageBucket:"trung-trang-wedding-2027.firebasestorage.app",messagingSenderId:"594388235466",appId:"1:594388235466:web:a10a124d5f07ef8f423033"};
+const app=getApps().length?getApp():initializeApp(cfg),db=getFirestore(app);
+const dateText=d=>{const [y,m,day]=d.split("-").map(Number);return {day:String(day).padStart(2,"0"),month:String(m).padStart(2,"0"),year:String(y),long:new Date(y,m-1,day).toLocaleDateString("vi-VN",{day:"numeric",month:"long",year:"numeric"}),weekday:new Date(y,m-1,day).toLocaleDateString("en-US",{weekday:"long"}).toUpperCase()};};
+const safeVideo=u=>{try{const x=new URL(u);let id="";if(x.hostname.includes("youtu.be"))id=x.pathname.slice(1);else if(x.hostname.includes("youtube.com"))id=x.searchParams.get("v")||x.pathname.match(/\/embed\/([^/]+)/)?.[1]||"";return id?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0":u}catch{return u}};
+try{const snap=await getDoc(doc(db,"wedding_settings","public"));if(snap.exists()){const d=snap.data(),date=d.date||"2027-05-15",dt=dateText(date),cer=d.ceremonyTime||"11:00",rec=d.receptionTime||"18:00";
+document.querySelector("[data-date-day]").textContent=dt.day;document.querySelector("[data-date-month]").textContent=dt.month;document.querySelector("[data-date-year]").textContent=dt.year;document.querySelector("[data-date-weekday]").textContent=dt.weekday;
+document.querySelector("[data-wedding-date-long]").textContent=dt.long;
+document.querySelector("[data-ceremony-label]").textContent=cer+" · "+dt.day+"."+dt.month+"."+dt.year;document.querySelector("[data-reception-label]").textContent=rec+" · "+dt.day+"."+dt.month+"."+dt.year;
+if(d.venue)document.querySelector("[data-venue]").textContent=d.venue;if(d.venueSub)document.querySelector("[data-venue-sub]").textContent=d.venueSub;if(d.address)document.querySelector("[data-address]").textContent=d.address;
+if(d.mapUrl){const a=document.querySelector("[data-map-link]");a.href=d.mapUrl;}
+if(d.videoUrl){const frame=document.querySelector("[data-wedding-video]");const next=safeVideo(d.videoUrl);if(frame.src!==next)frame.src=next;}
+const targetDate=new Date(date+"T"+cer+":00+07:00").getTime();if(Number.isFinite(targetDate)){target=targetDate;updateWeddingCountdown();}
+const cal=document.getElementById("downloadWeddingCalendar");if(cal)cal.addEventListener("click",e=>{e.preventDefault();const venue=[d.venue,d.venueSub,d.address].filter(Boolean).join(", "),stamp=(day,time)=>day.replaceAll("-","")+"T"+time.replace(":","")+"00";const dtEnd=(time,mins)=>{const [h,m]=time.split(":").map(Number);const n=new Date(2000,0,1,h,m+mins);return String(n.getHours()).padStart(2,"0")+String(n.getMinutes()).padStart(2,"0")};const ymd=date.replaceAll("-","");const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Thanh Trung Nhat Trang//Wedding//VI","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:ceremony-"+ymd+"@trungtrang","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART;TZID=Asia/Ho_Chi_Minh:"+stamp(date,cer),"DTEND;TZID=Asia/Ho_Chi_Minh:"+stamp(date,dtEnd(cer,60)),"SUMMARY:Lễ cưới - Thành Trung & Nhật Trang","LOCATION:"+venue,"END:VEVENT","BEGIN:VEVENT","UID:reception-"+ymd+"@trungtrang","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART;TZID=Asia/Ho_Chi_Minh:"+stamp(date,rec),"DTEND;TZID=Asia/Ho_Chi_Minh:"+stamp(date,dtEnd(rec,180)),"SUMMARY:Tiệc cưới - Thành Trung & Nhật Trang","LOCATION:"+venue,"END:VEVENT","END:VCALENDAR"].join("\r\n");const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="thanh-trung-nhat-trang-wedding.ics";link.click();URL.revokeObjectURL(url);});
+}}
+catch(e){console.warn("Wedding settings not available; using invitation defaults.",e);}
+</script>
+\n</body>
 </html>
