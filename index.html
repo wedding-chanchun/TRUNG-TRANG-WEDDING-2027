@@ -324,6 +324,11 @@
             <p class="location__address">Lô 18A Lê Hồng Phong<br>Kiều Sơn, Hải An, Hải Phòng</p>
           </div>
           <a class="soft-button location__map-button" href="https://maps.app.goo.gl/MX1ZEyhaJVYMQF8VA?g_st=ic" target="_blank" rel="noopener noreferrer">📍 MỞ BẢN ĐỒ <span>→</span></a>
+          <div class="invitation-actions" aria-label="Tiện ích thiệp cưới">
+            <a class="soft-button invitation-action" href="wedding-calendar.ics" download>♡ LƯU LỊCH CƯỚI</a>
+            <button class="soft-button invitation-action" id="shareInvitation" type="button">↗ CHIA SẺ THIỆP</button>
+          </div>
+          <p class="invitation-action-note" id="shareInvitationStatus" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -804,13 +809,43 @@
       if(node) node.textContent = index === 0 ? String(values[index]) : pad(values[index]);
     });
     if(remaining === 0){
-      const heading = document.querySelector('.hero-countdown__heading');
+      const heading = document.querySelector('.cover-countdown__label');
       if(heading) heading.textContent = 'HÔM NAY LÀ NGÀY CHÚNG MÌNH VỀ CHUNG MỘT NHÀ ♡';
+      const button = document.querySelector('.cover__button-label');
+      if(button) button.textContent = 'MỞ NGÀY HẠNH PHÚC';
     }
   }
   updateWeddingCountdown();
   window.setInterval(updateWeddingCountdown,1000);
 })();
+
+<script>
+(() => {
+  const button = document.getElementById('shareInvitation');
+  const status = document.getElementById('shareInvitationStatus');
+  if (!button || !status) return;
+  button.addEventListener('click', async () => {
+    const payload = {
+      title: 'Thành Trung & Nhật Trang — Wedding 2027',
+      text: 'Trân trọng kính mời bạn đến chung vui cùng Thành Trung & Nhật Trang ngày 15.05.2027.',
+      url: window.location.href
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(payload);
+        status.textContent = 'Cảm ơn bạn đã chia sẻ thiệp ♡';
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(payload.url);
+        status.textContent = 'Đã sao chép đường dẫn thiệp. Bạn có thể gửi qua Zalo hoặc Messenger.';
+      } else {
+        status.textContent = 'Hãy sao chép đường dẫn trên thanh địa chỉ để chia sẻ thiệp nhé.';
+      }
+    } catch (error) {
+      if (error && error.name !== 'AbortError') status.textContent = 'Chưa thể chia sẻ. Bạn hãy thử sao chép đường dẫn thiệp.';
+    }
+  });
+})();
+</script>
 </script>
 </body>
 </html>
