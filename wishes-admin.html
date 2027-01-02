@@ -47,7 +47,7 @@ textarea{width:100%;min-height:95px;resize:vertical;padding:11px;border:1px soli
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import{getFirestore,collection,query,orderBy,limit,startAfter,getDocs,doc,updateDoc,getDoc,setDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEhO4AfoDy0Q",authDomain:"trung-trang-wedding-2027.firebaseapp.com",projectId:"trung-trang-wedding-2027",storageBucket:"trung-trang-wedding-2027.firebasestorage.app",messagingSenderId:"594388235466",appId:"1:594388235466:web:a10a124d5f07ef8f423033"};
+const firebaseConfig={apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEh04AfoDy0Q",authDomain:"trung-trang-wedding-2027.firebaseapp.com",projectId:"trung-trang-wedding-2027",storageBucket:"trung-trang-wedding-2027.firebasestorage.app",messagingSenderId:"594388235466",appId:"1:594388235466:web:a10a124d5f07ef8f423033"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),PAGE_SIZE=30;
 const $=id=>document.getElementById(id);let rows=[],cursorStack=[],page=0,hasNext=false,filter="all",busy=false,globalResults=null;
 
