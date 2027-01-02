@@ -9,7 +9,7 @@
 }
 #invitationCover.cover-v2.is-open{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #invitationCover.cover-v2::before,#invitationCover.cover-v2::after{display:none!important}
-.cover-v2__ambient{position:absolute;inset:-24px;background:linear-gradient(145deg,rgba(255,246,242,.38),rgba(247,224,220,.2)),url("assets/images/hero-garden.jpg") center/cover;filter:blur(15px);transform:scale(1.06)}
+.cover-v2__ambient{position:absolute;inset:-24px;background:linear-gradient(145deg,rgba(255,246,242,.08),rgba(247,224,220,.06)),url("assets/images/wedding-cover-backdrop.png") center/cover no-repeat;filter:blur(2px);transform:scale(1.12)}
 .cover-v2__card{position:relative!important;z-index:1!important;width:min(91vw,560px)!important;height:min(82svh,840px)!important;max-height:calc(100svh - 42px)!important;aspect-ratio:2/3!important;overflow:hidden!important;padding:0!important;border:1px solid rgba(255,255,255,.88)!important;border-radius:22px!important;background:#f7e8e2!important;box-shadow:0 20px 60px rgba(92,59,56,.2)!important;cursor:pointer!important;isolation:isolate}
 .cover-v2__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;user-select:none;-webkit-user-drag:none}
 .cover-v2__veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,246,239,.05) 0%,rgba(255,247,241,.02) 38%,rgba(255,246,240,.18) 100%);pointer-events:none}
@@ -50,3 +50,9 @@
  .cover-v2__hint{top:89%}
 }
 @media(prefers-reduced-motion:reduce){#invitationCover.cover-v2{transition:none!important}}
+
+/* Extend the floral artwork beyond the invitation card so the outer frame is floral too. */
+#invitationCover.cover-v2{background:#f3dcd8!important}
+.cover-v2__ambient{inset:-34px!important;filter:blur(3px)!important;transform:scale(1.12)!important}
+.cover-v2__card{border:0!important;outline:1px solid rgba(255,255,255,.9)!important;outline-offset:-1px!important}
+.cover-v2__art{object-fit:cover!important;object-position:center!important}
