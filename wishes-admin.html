@@ -3,207 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wedding Admin — Lời chúc | Thành Trung & Nhật Trang</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Quản lý lời chúc | Thành Trung & Nhật Trang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f7efed;--paper:#fffdfb;--ink:#463438;--muted:#92757c;
-  --rose:#b86b78;--rose-dark:#704951;--line:rgba(112,73,81,.14);
-  --green:#587665;--red:#a0525d;
-}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#fffaf8,#f3dfdc);color:var(--ink);font-family:"Montserrat",Arial,sans-serif}
-header{padding:28px 5vw 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.kicker{font-size:10px;letter-spacing:.32em;color:var(--rose);font-weight:600}
-h1{font:500 clamp(30px,4vw,48px)/1 "Cormorant Garamond",Georgia,serif;margin:8px 0 0}
-.sub{font-size:11px;color:var(--muted);margin-top:8px}
-button{border:0;border-radius:12px;padding:11px 16px;font:600 11px "Montserrat";cursor:pointer}
-.btn{background:var(--rose);color:white}.btn2{background:#fff;border:1px solid var(--line);color:var(--rose-dark)}
-main{max-width:1200px;margin:0 auto;padding:0 5vw 50px}
-.login,.wish{background:rgba(255,253,251,.9);border:1px solid var(--line);border-radius:22px;box-shadow:0 15px 45px rgba(85,50,58,.08)}
-.login{max-width:520px;margin:40px auto;padding:30px}
-label{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);margin:15px 0 7px;text-transform:uppercase}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:12px 13px;font:14px/1.45 "Montserrat";outline:none}
-textarea{min-height:125px;resize:vertical}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
-.stats{font-size:11px;color:var(--muted)}
-.list{display:grid;gap:16px}
-.wish{padding:20px}
-.wish-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.name{font:600 20px "Cormorant Garamond",Georgia,serif}
-.date{font-size:9px;color:var(--muted)}
-.badge{padding:6px 9px;border-radius:99px;font-size:9px;font-weight:600}
-.badge.pending{background:#f5e7e5;color:#8d626b}.badge.approved{background:#e8f0ea;color:#4e6e5a}
-.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.btn-approve{background:var(--green);color:#fff}.btn-hide{background:#f2e8e7;color:var(--red)}
-.small{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
-.error{color:#a0525d;font-size:12px;margin-top:10px}
-.success{color:#587665;font-size:12px;margin-top:10px}
-.empty{text-align:center;padding:50px;color:var(--muted)}
-@media(max-width:760px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.toolbar{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
+:root{--bg:#f8f0ed;--paper:#fffdfb;--ink:#49383b;--muted:#987d82;--rose:#ad6575;--green:#587665;--line:#eadfdd;--soft:#f5e9e7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fffaf8,#f3e2df);color:var(--ink);font-family:Montserrat,Arial,sans-serif;font-size:13px}
+header{max-width:1100px;margin:auto;padding:26px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kicker{font-size:9px;letter-spacing:.25em;color:var(--rose);font-weight:700}h1{font:500 36px/1.05 "Cormorant Garamond",serif;margin:5px 0}.sub{font-size:11px;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:8px 20px 50px}
+button{font:600 10px Montserrat;letter-spacing:.02em;border:0;border-radius:10px;padding:11px 14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.primary{background:var(--green);color:white}.danger{background:var(--soft);color:#9c5664}.rose{background:var(--rose);color:white}
+.panel{background:rgba(255,253,251,.92);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 35px #6a41400d}
+.login{max-width:440px;margin:32px auto}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:13px Montserrat}
+label{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted);margin:12px 0 6px;text-transform:uppercase}
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:12px 0}.summary{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.filter{background:#fff;border:1px solid var(--line);color:var(--muted);padding:9px 12px}.filter.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+.search{max-width:420px}.list{display:grid;gap:9px}.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.itemtop{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:13px 14px}
+.person{font:600 19px "Cormorant Garamond",serif}.meta{font-size:9px;color:var(--muted);margin-top:3px}
+.badge{font-size:9px;font-weight:700;border-radius:30px;padding:6px 9px;white-space:nowrap}.pending{background:#f5e8e5;color:#94636b}.approved{background:#e8f0e9;color:#50715b}
+.preview{font-size:11px;color:#705d61;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.more{border-top:1px solid var(--line);padding:0 14px 13px}.more summary{padding:10px 0 2px;color:var(--rose);font-size:10px;font-weight:600;cursor:pointer}
+textarea{width:100%;min-height:95px;resize:vertical;padding:11px;border:1px solid var(--line);border-radius:10px;font:12px/1.5 Montserrat;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:12px}.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.pageinfo{font-size:10px;color:var(--muted)}
+.empty{text-align:center;padding:32px;color:var(--muted)}.msg{font-size:10px;margin-top:7px}.error{color:#a34f5e}.success{color:var(--green)}
+@media(max-width:640px){header{padding:22px 16px 12px}main{padding:8px 14px 40px}h1{font-size:32px}.toolbar{grid-template-columns:1fr}.search{max-width:none}.itemtop{grid-template-columns:minmax(0,1fr) auto;gap:8px}.preview{grid-column:1/-1;max-width:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.actions{grid-column:1/-1}.grid{grid-template-columns:1fr}.filters{gap:6px}}
+</style></head>
 <body>
-<header>
-  <div>
-    <div class="kicker">DIGITAL GUESTBOOK · ADMIN</div>
-    <h1>Những lời chúc</h1>
-    <div class="sub">Thành Trung & Nhật Trang · Duyệt trước khi chiếu</div>
-  </div>
-  <button id="logout" class="btn2" hidden>ĐĂNG XUẤT</button>
-</header>
-
+<header><div><div class="kicker">DIGITAL GUESTBOOK · ADMIN</div><h1>Quản lý lời chúc</h1><div class="sub">Thành Trung & Nhật Trang · Duyệt trước khi chiếu</div></div><button id="logout" class="outline" hidden>ĐĂNG XUẤT</button></header>
 <main>
-  <section id="loginBox" class="login">
-    <div class="kicker">ADMIN ACCESS</div>
-    <h2 style="font:500 30px 'Cormorant Garamond';margin:8px 0">Đăng nhập quản trị</h2>
-    <label>Email</label>
-    <input id="email" type="email" autocomplete="username">
-    <label>Mật khẩu</label>
-    <input id="password" type="password" autocomplete="current-password">
-    <div class="actions"><button id="login" class="btn">ĐĂNG NHẬP</button></div>
-    <div id="loginMsg" class="error"></div>
-    <div class="small">Tài khoản này cần được tạo thủ công trong Firebase Authentication. Trang không có chức năng đăng ký công khai.</div>
-  </section>
-
-  <section id="appBox" hidden>
-    <div class="toolbar">
-      <div class="stats" id="stats">Đang tải…</div>
-      <button id="refresh" class="btn2">LÀM MỚI</button>
-    </div>
-    <div id="list" class="list"></div>
-  </section>
-</main>
-
+<section id="loginBox" class="panel login"><div class="kicker">ADMIN ACCESS</div><h2 style="font:500 27px 'Cormorant Garamond';margin:6px 0">Đăng nhập quản trị</h2><label>Email</label><input id="email" class="field" type="email" autocomplete="username"><label>Mật khẩu</label><input id="password" class="field" type="password" autocomplete="current-password"><div style="margin-top:13px"><button id="login" class="rose">ĐĂNG NHẬP</button></div><div id="loginMsg" class="msg error"></div><p class="note">Tài khoản quản trị được tạo trong Firebase Authentication.</p></section>
+<section id="appBox" hidden>
+<div class="toolbar"><div id="summary" class="summary">Đang tải dữ liệu…</div><div style="display:flex;gap:7px"><button id="refresh" class="outline">↻ LÀM MỚI</button></div></div>
+<input id="search" class="field search" placeholder="Tìm tên hoặc nội dung trong trang đang xem…">
+<div class="filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="pending">Chờ duyệt</button><button class="filter" data-filter="approved">Đã duyệt</button></div>
+<div id="list" class="list"></div>
+<div class="pager"><button id="prev" class="outline" disabled>← TRANG TRƯỚC</button><span id="pageinfo" class="pageinfo">Trang 1</span><button id="next" class="outline">TRANG SAU →</button></div>
+<div id="globalMsg" class="msg"></div>
+</section></main>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
-  from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import {getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc}
-  from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-
-const firebaseConfig={
-  apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEhO4AfoDy0Q",
-  authDomain:"trung-trang-wedding-2027.firebaseapp.com",
-  projectId:"trung-trang-wedding-2027",
-  storageBucket:"trung-trang-wedding-2027.firebasestorage.app",
-  messagingSenderId:"594388235466",
-  appId:"1:594388235466:web:a10a124d5f07ef8f423033"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
-const loginBox=document.getElementById("loginBox");
-const appBox=document.getElementById("appBox");
-const list=document.getElementById("list");
-const stats=document.getElementById("stats");
-const logoutBtn=document.getElementById("logout");
-const loginMsg=document.getElementById("loginMsg");
-let unsub=null;
-
-function esc(v=""){
-  return String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
-}
-function dateOf(ts){
-  if(!ts || typeof ts.toDate!=="function") return "";
-  return ts.toDate().toLocaleString("vi-VN",{dateStyle:"medium",timeStyle:"short"});
-}
-
-function render(rows){
-  stats.textContent=`${rows.length} lời chúc · Có thể sửa và duyệt từng lời`;
-  if(!rows.length){list.innerHTML='<div class="wish empty">Chưa có lời chúc.</div>';return}
-  list.innerHTML=rows.map(w=>{
-    const approved=w.approved===true;
-    const displayName=w.displayName ?? w.name ?? "";
-    const displayMessage=w.displayMessage ?? w.message ?? "";
-    return `
-      <article class="wish" data-id="${esc(w.id)}">
-        <div class="wish-head">
-          <div>
-            <div class="name">${esc(w.name||"Khách mời")}</div>
-            <div class="date">${esc(dateOf(w.createdAt))}</div>
-          </div>
-          <span class="badge ${approved?"approved":"pending"}">${approved?"ĐÃ DUYỆT":"CHỜ DUYỆT"}</span>
-        </div>
-        <div class="grid">
-          <div>
-            <label>Tên hiển thị</label>
-            <input class="displayName" value="${esc(displayName)}">
-          </div>
-          <div>
-            <label>Lời chúc sẽ chiếu</label>
-            <textarea class="displayMessage">${esc(displayMessage)}</textarea>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="btn-approve" data-action="approve">${approved?"LƯU & GIỮ DUYỆT":"DUYỆT & CHO PHÉP CHIẾU"}</button>
-          <button class="btn-hide" data-action="hide">ẨN / BỎ DUYỆT</button>
-        </div>
-        <div class="small">Nội dung khách gửi ban đầu: “${esc(w.message||"")}”</div>
-        <div class="small status"></div>
-      </article>`;
-  });
-}
-
-function listen(){
-  if(unsub) unsub();
-  const q=query(collection(db,"wedding_wishes"),orderBy("createdAt","desc"));
-  unsub=onSnapshot(q,snap=>{
-    const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
-    render(rows);
-  },err=>{
-    list.innerHTML=`<div class="wish empty">Không tải được dữ liệu: ${esc(err.message)}</div>`;
-  });
-}
-
-list.addEventListener("click",async e=>{
-  const btn=e.target.closest("button[data-action]");
-  if(!btn)return;
-  const card=btn.closest(".wish");
-  const id=card.dataset.id;
-  const displayName=card.querySelector(".displayName").value.trim();
-  const displayMessage=card.querySelector(".displayMessage").value.trim();
-  const status=card.querySelector(".status");
-  if(!displayName||!displayMessage){status.className="small error";status.textContent="Tên và lời chúc không được để trống.";return}
-  btn.disabled=true;
-  try{
-    const approved=btn.dataset.action==="approve";
-    await updateDoc(doc(db,"wedding_wishes",id),{
-      displayName,displayMessage,approved,
-      reviewedAt:new Date()
-    });
-    status.className="small success";
-    status.textContent=approved?"Đã duyệt và đưa vào hàng chờ chiếu.":"Đã bỏ duyệt.";
-  }catch(err){
-    status.className="small error";
-    status.textContent="Lỗi: "+err.message;
-  }finally{btn.disabled=false}
-});
-
-document.getElementById("login").onclick=async()=>{
-  loginMsg.textContent="";
-  try{
-    await signInWithEmailAndPassword(auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("password").value);
-  }catch(err){loginMsg.textContent="Đăng nhập không thành công: "+err.message}
-};
-logoutBtn.onclick=()=>signOut(auth);
-document.getElementById("refresh").onclick=listen;
-
-onAuthStateChanged(auth,user=>{
-  const logged=!!user;
-  loginBox.hidden=logged;
-  appBox.hidden=!logged;
-  logoutBtn.hidden=!logged;
-  if(logged) listen();
-  else if(unsub){unsub();unsub=null}
-});
-</script>
-</body>
-</html>
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import{getFirestore,collection,query,orderBy,limit,startAfter,getDocs,doc,updateDoc}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEhO4AfoDy0Q",authDomain:"trung-trang-wedding-2027.firebaseapp.com",projectId:"trung-trang-wedding-2027",storageBucket:"trung-trang-wedding-2027.firebasestorage.app",messagingSenderId:"594388235466",appId:"1:594388235466:web:a10a124d5f07ef8f423033"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),PAGE_SIZE=30;
+const $=id=>document.getElementById(id);let rows=[],cursorStack=[],page=0,hasNext=false,filter="all",busy=false;
+function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateOf(ts){return ts?.toDate?ts.toDate().toLocaleString("vi-VN",{dateStyle:"medium",timeStyle:"short"}):""}
+async function loadPage(target=0){if(busy)return;busy=true;$("globalMsg").textContent="Đang tải…";try{let constraints=[orderBy("createdAt","desc"),limit(PAGE_SIZE)];if(target>0&&cursorStack[target-1])constraints.splice(1,0,startAfter(cursorStack[target-1]));const snap=await getDocs(query(collection(db,"wedding_wishes"),...constraints));rows=snap.docs.map(d=>({id:d.id,...d.data()}));page=target;hasNext=snap.docs.length===PAGE_SIZE;if(snap.docs.length)cursorStack[target]=snap.docs[snap.docs.length-1];render();$("prev").disabled=page===0;$("next").disabled=!hasNext;$("pageinfo").textContent="Trang "+(page+1);$("globalMsg").textContent=""}catch(e){$("globalMsg").className="msg error";$("globalMsg").textContent="Không tải được: "+e.message}finally{busy=false}}
+function render(){let visible=rows.filter(w=>filter==="all"||(filter==="approved"?w.approved===true:w.approved!==true));const term=$("search").value.trim().toLocaleLowerCase("vi");if(term)visible=visible.filter(w=>(w.name||"").toLocaleLowerCase("vi").includes(term)||(w.message||"").toLocaleLowerCase("vi").includes(term)||(w.displayName||"").toLocaleLowerCase("vi").includes(term)||(w.displayMessage||"").toLocaleLowerCase("vi").includes(term));$("summary").textContent="Đang xem "+rows.length+" lời chúc trong trang này · "+(visible.length)+" kết quả phù hợp";$("list").innerHTML=visible.length?visible.map(w=>{const ok=w.approved===true;return `<article class="item" data-id="${esc(w.id)}"><div class="itemtop"><div><div class="person">${esc(w.displayName||w.name||"Khách mời")}</div><div class="meta">${esc(dateOf(w.createdAt))} · ${esc(w.name||"")}</div></div><span class="badge ${ok?"approved":"pending"}">${ok?"ĐÃ DUYỆT":"CHỜ DUYỆT"}</span><div class="preview">${esc(w.displayMessage||w.message||"")}</div><div class="actions"><button class="primary" data-action="approve">${ok?"LƯU CHỈNH SỬA":"DUYỆT"}</button><button class="danger" data-action="hide">${ok?"BỎ DUYỆT":"ẨN"}</button></div></div><details class="more"><summary>Xem / chỉnh sửa nội dung</summary><div class="grid"><div><label>Tên hiển thị</label><input class="field displayName" value="${esc(w.displayName??w.name??"")}"></div><div><label>Lời chúc sẽ chiếu</label><textarea class="displayMessage">${esc(w.displayMessage??w.message??"")}</textarea></div></div><div class="note">Nội dung khách gửi ban đầu: “${esc(w.message||"") }”</div><div class="msg"></div></details></article>`}).join(""):'<div class="panel empty">Không có lời chúc phù hợp trong trang này.</div>'}
+$("list").addEventListener("click",async e=>{const b=e.target.closest("button[data-action]");if(!b)return;const card=b.closest(".item"),id=card.dataset.id,w=rows.find(x=>x.id===id),detail=card.querySelector("details"),name=detail.querySelector(".displayName").value.trim(),message=detail.querySelector(".displayMessage").value.trim(),msg=detail.querySelector(".msg");if(!name||!message){detail.open=true;msg.className="msg error";msg.textContent="Tên và lời chúc không được để trống.";return}b.disabled=true;try{const approved=b.dataset.action==="approve";await updateDoc(doc(db,"wedding_wishes",id),{displayName:name,displayMessage:message,approved,reviewedAt:new Date()});w.displayName=name;w.displayMessage=message;w.approved=approved;render();$("globalMsg").className="msg success";$("globalMsg").textContent=approved?"Đã lưu và duyệt lời chúc.":"Đã bỏ duyệt lời chúc."}catch(err){msg.className="msg error";msg.textContent="Lỗi: "+err.message}finally{b.disabled=false}});
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("search").oninput=render;$("refresh").onclick=()=>{cursorStack=[];loadPage(0)};$("prev").onclick=()=>loadPage(Math.max(0,page-1));$("next").onclick=()=>loadPage(page+1);
+$("login").onclick=async()=>{ $("loginMsg").textContent="";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("loginMsg").textContent="Đăng nhập không thành công: "+e.message}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{$("loginBox").hidden=!!user;$("appBox").hidden=!user;$("logout").hidden=!user;if(user){cursorStack=[];loadPage(0)}});
+</script></body></html>
