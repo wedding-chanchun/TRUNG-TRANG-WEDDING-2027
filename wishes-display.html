@@ -1235,6 +1235,59 @@ html,body{
     animation:none !important;transition:none !important;transform:none !important;opacity:1 !important;
   }
 }
+
+
+/* FINAL RESPONSIVE WISH LAYOUT — readable from short to very long messages */
+.wedding-book__wish{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:clamp(8px,1.5vh,18px) !important;
+  overflow:hidden !important;
+  padding:clamp(22px,3.2vh,38px) clamp(20px,5vw,68px) !important;
+}
+.wedding-book__wish .message{
+  display:block !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  width:100% !important;
+  max-width:100% !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:8px 4px !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden;
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+  white-space:pre-wrap !important;
+  text-wrap:pretty !important;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(174,124,91,.42) transparent;
+}
+.wedding-book__wish .from{
+  flex:0 0 auto !important;
+  max-width:100% !important;
+  margin:4px 0 0 !important;
+  line-height:1.35 !important;
+  overflow-wrap:anywhere !important;
+}
+.wedding-book__wish:before,.wedding-book__wish:after{pointer-events:none !important}
+@media (orientation:portrait){
+  .wedding-book__wish-area{top:36% !important;height:34vh !important;bottom:auto !important}
+  .wedding-book__wish{
+    width:86vw !important;height:32vh !important;min-height:190px !important;
+    max-height:360px !important;padding:20px 24px 18px !important;
+  }
+  .wedding-book__wish .message{line-height:1.18 !important}
+  .wedding-book__wish:before{left:14px !important;top:12px !important;font-size:19px !important}
+  .wedding-book__wish:after{right:14px !important;bottom:12px !important;font-size:19px !important}
+}
+@media (orientation:landscape){
+  .wedding-book__wish{width:min(58vw,820px) !important;height:min(34vh,360px) !important;min-height:190px !important}
+}
+@media (prefers-reduced-motion:reduce){.wedding-book__wish{scroll-behavior:auto !important}}
+
 </style>
 </head>
 <body>
@@ -1334,9 +1387,10 @@ let slideshowStarted = false;
 let animationFrame = null;
 let currentWishStartedAt = 0;
 let currentWishDeadline = 0;
+let currentWishDuration = DISPLAY_MS;
 let wakeLock = null;
 
-const DISPLAY_MS = 7000; // Mỗi lời chúc hiển thị 7 giây
+const DISPLAY_MS = 7000; // Thời lượng cơ bản cho lời chúc ngắn
 const MAX_DISPLAY_WISHES = 100;
 
 /*
@@ -1385,32 +1439,31 @@ function sortByCreatedAtAsc(list) {
 
 function fitWishMessage(){
   const message = messageEl;
-  const bubble = document.querySelector(".bubble--wish");
+  const bubble = document.querySelector(".wedding-book__wish");
   if (!message || !bubble) return;
 
-  // Chỉ tối ưu cho khung trình chiếu ngang.
-  if (window.matchMedia("(orientation: landscape)").matches) {
-    message.style.fontSize = "";
-    message.style.lineHeight = "1.12";
+  // Re-measure after each wish; never allow long text to be cut off.
+  message.style.fontSize = "";
+  message.style.lineHeight = "1.16";
+  message.style.overflowY = "hidden";
 
-    const maxSize = 54;
-    const minSize = 16;
-    let size = maxSize;
+  const portrait = window.matchMedia("(orientation: portrait)").matches;
+  const maxSize = portrait ? 34 : 54;
+  const minSize = portrait ? 15 : 17;
+  let size = maxSize;
+  message.style.fontSize = size + "px";
 
+  // The message flexes inside the fixed paper card. Shrink only as much as needed.
+  while (size > minSize &&
+    (message.scrollHeight > message.clientHeight + 2 ||
+     message.scrollWidth > message.clientWidth + 2)) {
+    size -= 1;
     message.style.fontSize = size + "px";
-
-    while (
-      size > minSize &&
-      (message.scrollHeight > message.clientHeight ||
-       message.scrollWidth > message.clientWidth)
-    ) {
-      size -= 1;
-      message.style.fontSize = size + "px";
-    }
-  } else {
-    message.style.fontSize = "";
-    message.style.lineHeight = "";
   }
+
+  // Extremely long wishes remain readable via a gentle internal scroll, not clipping.
+  message.style.overflowY =
+    (message.scrollHeight > message.clientHeight + 2) ? "auto" : "hidden";
 }
 
 window.addEventListener("resize", fitWishMessage);
@@ -1460,8 +1513,11 @@ function showWish(index) {
     }, 420);
   }
 
+  const plainText = String(wish.displayMessage || wish.message || "");
+  // Lời dài có thêm thời gian đọc, tối đa 18 giây.
+  currentWishDuration = Math.min(18000, Math.max(DISPLAY_MS, 6500 + plainText.trim().length * 42));
   currentWishStartedAt = Date.now();
-  currentWishDeadline = currentWishStartedAt + DISPLAY_MS;
+  currentWishDeadline = currentWishStartedAt + currentWishDuration;
   progress.style.width = "0%";
 }
 
@@ -1522,7 +1578,7 @@ function scheduleNextWish(){
 function progressFrame(){
   if (slideshowStarted && displayQueue.length) {
     const elapsed = Date.now() - currentWishStartedAt;
-    const pct = Math.max(0, Math.min(100, (elapsed / DISPLAY_MS) * 100));
+    const pct = Math.max(0, Math.min(100, (elapsed / currentWishDuration) * 100));
     progress.style.width = pct + "%";
   }
 
@@ -1702,7 +1758,13 @@ onSnapshot(wishesQuery, snapshot => {
   const incomingMap = new Map(incoming.map(w => [w.id, w]));
 
   // Đồng bộ nội dung đã sửa bởi Admin cho các lời đang có trong queue.
-  displayQueue = displayQueue.map(w => incomingMap.get(w.id) || w);
+  displayQueue = displayQueue.filter(w => incomingMap.has(w.id)).map(w => incomingMap.get(w.id));
+  if (!displayQueue.length) {
+    currentIndex = 0;
+    showWaitingState("Chưa có lời chúc được duyệt...");
+    return;
+  }
+  currentIndex = Math.min(currentIndex, displayQueue.length - 1);
 
   const newWishes = incoming.filter(w => !knownIds.has(w.id));
 
