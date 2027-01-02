@@ -460,6 +460,124 @@
     const openInvitation = document.getElementById('openInvitation');
     const weddingPage = document.getElementById('weddingPage');
 
+    // Turn the existing invitation sections into a mobile-friendly page-turn book.
+    const bookSections = [
+      { selector: '#home', title: 'Mở đầu' },
+      { selector: '#story', title: 'Câu chuyện' },
+      { selector: '#letter', title: 'Lá thư' },
+      { selector: '#save-date', title: 'Ngày cưới' },
+      { selector: '#location', title: 'Địa điểm' },
+      { selector: '#thankyou-video', title: 'Lời chúc' },
+      { selector: '#rsvp', title: 'Xác nhận' },
+      { selector: '#last-page', title: 'Trang kết' }
+    ];
+    const book = document.createElement('div');
+    book.className = 'wedding-book';
+    book.setAttribute('aria-label','Thiệp cưới dạng sách');
+    const stage = document.createElement('div');
+    stage.className = 'wedding-book__stage';
+    const bookPages = [];
+
+    bookSections.forEach((item, index) => {
+      const section = weddingPage.querySelector(item.selector);
+      if (!section) return;
+      const page = document.createElement('article');
+      page.className = 'book-page' + (index === 0 ? ' is-current' : '');
+      page.dataset.page = String(index);
+      page.setAttribute('aria-label', 'Trang ' + (index + 1) + ': ' + item.title);
+      page.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+      page.appendChild(section);
+      stage.appendChild(page);
+      bookPages.push(page);
+    });
+
+    const controls = document.createElement('nav');
+    controls.className = 'book-controls';
+    controls.setAttribute('aria-label','Điều hướng các trang thiệp');
+    controls.innerHTML = `
+      <button class="book-controls__button book-controls__prev" type="button" aria-label="Trang trước" disabled>←</button>
+      <span class="book-controls__count" aria-live="polite">01 / 08</span>
+      <span class="book-controls__hint">VUỐT ĐỂ LẬT TRANG</span>
+      <button class="book-controls__button book-controls__next" type="button" aria-label="Trang tiếp theo">→</button>`;
+    book.append(stage, controls);
+    const petals = weddingPage.querySelector('.petals-fixed');
+    weddingPage.insertBefore(book, petals || weddingPage.firstChild);
+
+    let currentBookPage = 0;
+    let pageTurning = false;
+    const prevPageButton = controls.querySelector('.book-controls__prev');
+    const nextPageButton = controls.querySelector('.book-controls__next');
+    const pageCount = controls.querySelector('.book-controls__count');
+
+    function updateBookControls(){
+      pageCount.textContent = String(currentBookPage + 1).padStart(2,'0') + ' / ' + String(bookPages.length).padStart(2,'0');
+      prevPageButton.disabled = currentBookPage === 0;
+      nextPageButton.disabled = currentBookPage === bookPages.length - 1;
+    }
+    function showBookPage(nextIndex, direction){
+      if (pageTurning || nextIndex < 0 || nextIndex >= bookPages.length || nextIndex === currentBookPage) return;
+      pageTurning = true;
+      const oldPage = bookPages[currentBookPage];
+      const newPage = bookPages[nextIndex];
+      newPage.style.display = 'block';
+      newPage.style.zIndex = '3';
+      oldPage.style.zIndex = '2';
+      newPage.style.transform = direction > 0 ? 'rotateY(180deg)' : 'rotateY(-180deg)';
+      newPage.setAttribute('aria-hidden','false');
+      oldPage.setAttribute('aria-hidden','true');
+      void newPage.offsetWidth;
+      requestAnimationFrame(() => {
+        oldPage.style.transform = direction > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+        newPage.style.transform = 'rotateY(0deg)';
+      });
+      window.setTimeout(() => {
+        oldPage.classList.remove('is-current');
+        oldPage.style.display = 'none';
+        oldPage.style.transform = '';
+        oldPage.style.zIndex = '';
+        newPage.classList.add('is-current');
+        newPage.style.transform = '';
+        newPage.style.zIndex = '';
+        currentBookPage = nextIndex;
+        pageTurning = false;
+        updateBookControls();
+        const scrollable = newPage.querySelector('.book-page__scroll');
+        if (scrollable) scrollable.scrollTop = 0;
+        newPage.scrollTop = 0;
+      }, 760);
+    }
+    prevPageButton.addEventListener('click', () => showBookPage(currentBookPage - 1, -1));
+    nextPageButton.addEventListener('click', () => showBookPage(currentBookPage + 1, 1));
+    let touchStartX = 0, touchStartY = 0;
+    stage.addEventListener('touchstart', event => {
+      const touch = event.changedTouches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, {passive:true});
+    stage.addEventListener('touchend', event => {
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        showBookPage(currentBookPage + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }
+    }, {passive:true});
+    document.addEventListener('keydown', event => {
+      if (!document.body.classList.contains('invitation-opened')) return;
+      if (event.key === 'ArrowRight') showBookPage(currentBookPage + 1, 1);
+      if (event.key === 'ArrowLeft') showBookPage(currentBookPage - 1, -1);
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        const pageIndex = bookPages.findIndex(page => page.contains(target));
+        if (pageIndex < 0) return;
+        event.preventDefault();
+        if (pageIndex !== currentBookPage) showBookPage(pageIndex, pageIndex > currentBookPage ? 1 : -1);
+      });
+    });
+    updateBookControls();
+
     let invitationOpening = false;
 
     function preloadImage(src){
@@ -547,14 +665,7 @@
       storyReveals.forEach(el => el.classList.add('is-visible'));
     }
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', e => {
-        const target = document.querySelector(link.getAttribute('href'));
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({behavior:'smooth'});
-      });
-    });
+    // Internal links are routed to their matching book page above.
   </script>
   </div>
 
