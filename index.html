@@ -519,32 +519,35 @@
       pageTurning = true;
       const oldPage = bookPages[currentBookPage];
       const newPage = bookPages[nextIndex];
+
+      // Use a clean, one-directional page transition on mobile Safari.
+      // Avoid rotateY: its back face can mirror text and produce a visual jump.
+      newPage.scrollTop = 0;
       newPage.style.display = 'block';
       newPage.style.zIndex = '3';
       oldPage.style.zIndex = '2';
-      newPage.style.transform = direction > 0 ? 'rotateY(180deg)' : 'rotateY(-180deg)';
+      newPage.classList.remove('is-current','is-leaving');
+      newPage.classList.add('is-entering');
       newPage.setAttribute('aria-hidden','false');
       oldPage.setAttribute('aria-hidden','true');
       void newPage.offsetWidth;
+
       requestAnimationFrame(() => {
-        oldPage.style.transform = direction > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)';
-        newPage.style.transform = 'rotateY(0deg)';
+        newPage.classList.remove('is-entering');
+        oldPage.classList.add('is-leaving');
       });
+
       window.setTimeout(() => {
-        oldPage.classList.remove('is-current');
+        oldPage.classList.remove('is-current','is-leaving');
         oldPage.style.display = 'none';
-        oldPage.style.transform = '';
         oldPage.style.zIndex = '';
+        newPage.classList.remove('is-entering','is-leaving');
         newPage.classList.add('is-current');
-        newPage.style.transform = '';
         newPage.style.zIndex = '';
         currentBookPage = nextIndex;
         pageTurning = false;
         updateBookControls();
-        const scrollable = newPage.querySelector('.book-page__scroll');
-        if (scrollable) scrollable.scrollTop = 0;
-        newPage.scrollTop = 0;
-      }, 760);
+      }, 480);
     }
     prevPageButton.addEventListener('click', () => showBookPage(currentBookPage - 1, -1));
     nextPageButton.addEventListener('click', () => showBookPage(currentBookPage + 1, 1));
