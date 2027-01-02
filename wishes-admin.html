@@ -36,21 +36,6 @@ textarea{width:100%;min-height:95px;resize:vertical;padding:11px;border:1px soli
 <main>
 <section id="loginBox" class="panel login"><div class="kicker">ADMIN ACCESS</div><h2 style="font:500 27px 'Cormorant Garamond';margin:6px 0">Đăng nhập quản trị</h2><label>Email</label><input id="email" class="field" type="email" autocomplete="username"><label>Mật khẩu</label><input id="password" class="field" type="password" autocomplete="current-password"><div style="margin-top:13px"><button id="login" class="rose">ĐĂNG NHẬP</button></div><div id="loginMsg" class="msg error"></div><p class="note">Tài khoản quản trị được tạo trong Firebase Authentication.</p></section>
 <section id="appBox" hidden>
-<section class="panel" style="margin:14px 0 18px">
-<div class="kicker">WEDDING SETTINGS</div><h2 style="font:500 27px 'Cormorant Garamond';margin:5px 0">Thông tin thiệp cưới</h2>
-<div class="grid">
-<div><label>Ngày cưới</label><input id="settingDate" class="field" type="date"></div>
-<div><label>Giờ làm lễ</label><input id="settingCeremony" class="field" type="time"></div>
-<div><label>Giờ đón tiệc</label><input id="settingReception" class="field" type="time"></div>
-<div><label>Tên địa điểm</label><input id="settingVenue" class="field"></div>
-<div><label>Dòng mô tả địa điểm</label><input id="settingVenueSub" class="field"></div>
-<div><label>Địa chỉ</label><input id="settingAddress" class="field"></div>
-<div><label>Link Google Maps</label><input id="settingMap" class="field" type="url" placeholder="https://maps.app.goo.gl/..."></div>
-<div><label>Link video YouTube</label><input id="settingYoutube" class="field" type="url" placeholder="https://youtu.be/..."></div>
-</div>
-<div class="actions" style="margin-top:14px"><button id="saveWeddingSettings" class="rose" type="button">LƯU THÔNG TIN THIỆP</button><button id="reloadWeddingSettings" class="outline" type="button">TẢI LẠI</button></div>
-<div id="settingsMsg" class="msg"></div><p class="note">Thông tin được lưu vào Firebase. Sau khi lưu, thiệp công khai sẽ cập nhật theo dữ liệu mới.</p>
-</section>
 <div class="toolbar"><div id="summary" class="summary">Đang tải dữ liệu…</div><div style="display:flex;gap:7px"><button id="refresh" class="outline">↻ LÀM MỚI</button></div></div>
 <div class="search-row"><input id="search" class="field search" placeholder="Nhập tên hoặc nội dung cần tìm…"><button id="searchAll" class="outline" type="button">TÌM TOÀN BỘ</button></div>
 <div class="filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="pending">Chờ duyệt</button><button class="filter" data-filter="approved">Đã duyệt</button></div>
@@ -61,8 +46,8 @@ textarea{width:100%;min-height:95px;resize:vertical;padding:11px;border:1px soli
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import{getFirestore,collection,query,orderBy,limit,startAfter,getDocs,doc,updateDoc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEh04AfoDy0Q",authDomain:"trung-trang-wedding-2027.firebaseapp.com",projectId:"trung-trang-wedding-2027",storageBucket:"trung-trang-wedding-2027.firebasestorage.app",messagingSenderId:"594388235466",appId:"1:594388235466:web:a10a124d5f07ef8f423033"};
+import{getFirestore,collection,query,orderBy,limit,startAfter,getDocs,doc,updateDoc}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyD8Q_J2p6U6at2HeWfdc6bqEhO4AfoDy0Q",authDomain:"trung-trang-wedding-2027.firebaseapp.com",projectId:"trung-trang-wedding-2027",storageBucket:"trung-trang-wedding-2027.firebasestorage.app",messagingSenderId:"594388235466",appId:"1:594388235466:web:a10a124d5f07ef8f423033"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),PAGE_SIZE=30;
 const $=id=>document.getElementById(id);let rows=[],cursorStack=[],page=0,hasNext=false,filter="all",busy=false,globalResults=null;
 function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -104,13 +89,5 @@ $("searchAll").onclick=async()=>{
 $("refresh").onclick=()=>{cursorStack=[];loadPage(0)};$("prev").onclick=()=>loadPage(Math.max(0,page-1));$("next").onclick=()=>loadPage(page+1);
 $("login").onclick=async()=>{ $("loginMsg").textContent="";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("loginMsg").textContent="Đăng nhập không thành công: "+e.message}};
 $("logout").onclick=()=>signOut(auth);
-
-const settingIds=["settingDate","settingCeremony","settingReception","settingVenue","settingVenueSub","settingAddress","settingMap","settingYoutube"];
-const settingFields=["date","ceremonyTime","receptionTime","venue","venueSub","address","mapUrl","youtubeUrl"];
-const defaultSettings={date:"2027-05-15",ceremonyTime:"11:00",receptionTime:"18:00",venue:"THE OPERA",venueSub:"Wedding & Convention Center",address:"Lô 18A Lê Hồng Phong, Kiều Sơn, Hải An, Hải Phòng",mapUrl:"https://maps.app.goo.gl/MX1ZEyhaJVYMQF8VA?g_st=ic",youtubeUrl:"https://www.youtube-nocookie.com/embed/LG5hQJsO8k0?rel=0"};
-async function loadWeddingSettings(){try{const snap=await getDoc(doc(db,"wedding_settings","public"));const data={...defaultSettings,...(snap.exists()?snap.data():{})};settingIds.forEach((id,i)=>$(id).value=data[settingFields[i]]||"");$("settingsMsg").className="msg";$("settingsMsg").textContent="Đã tải thông tin thiệp."}catch(e){$("settingsMsg").className="msg error";$("settingsMsg").textContent="Không tải được thông tin thiệp: "+e.message}}
-$("saveWeddingSettings").onclick=async()=>{const btn=$("saveWeddingSettings");btn.disabled=true;$("settingsMsg").className="msg";$("settingsMsg").textContent="Đang lưu…";try{const data={};settingIds.forEach((id,i)=>data[settingFields[i]]=$(id).value.trim());if(!data.date||!data.ceremonyTime||!data.receptionTime||!data.venue||!data.address)throw new Error("Vui lòng nhập ngày, giờ, địa điểm và địa chỉ.");await setDoc(doc(db,"wedding_settings","public"),{...data,updatedAt:new Date()},{merge:true});$("settingsMsg").className="msg success";$("settingsMsg").textContent="Đã lưu thông tin. Tải lại thiệp công khai để xem thay đổi."}catch(e){$("settingsMsg").className="msg error";$("settingsMsg").textContent="Lưu thất bại: "+e.message}finally{btn.disabled=false}};
-$("reloadWeddingSettings").onclick=loadWeddingSettings;
-
-onAuthStateChanged(auth,user=>{$("loginBox").hidden=!!user;$("appBox").hidden=!user;$("logout").hidden=!user;if(user){cursorStack=[];loadPage(0);loadWeddingSettings()}});
+onAuthStateChanged(auth,user=>{$("loginBox").hidden=!!user;$("appBox").hidden=!user;$("logout").hidden=!user;if(user){cursorStack=[];loadPage(0)}});
 </script></body></html>
