@@ -782,7 +782,8 @@
 </script>
 <script>
 (() => {
-  const target = new Date('2027-05-15T11:00:00+07:00').getTime();
+  let target = new Date('2027-05-15T11:00:00+07:00').getTime();
+  window.applyWeddingCountdownTarget = value => { const d = new Date(value); if (!Number.isNaN(d.getTime())) target = d.getTime(); updateWeddingCountdown(); };
   const ids = ['wedding-days','wedding-hours','wedding-minutes','wedding-seconds'];
   const pad = value => String(value).padStart(2,'0');
   function updateWeddingCountdown(){
@@ -834,6 +835,34 @@
     }
   });
 })();
+</script>
+
+<script type="module">
+import {getApps,getApp} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+try{
+ const app=getApps().length?getApp():null;
+ if(app){
+  const db=getFirestore(app);
+  const snap=await getDoc(doc(db,"wedding_settings","public"));
+  if(snap.exists()){
+   const d=snap.data();
+   const date=d.date||"2027-05-15", ceremony=d.ceremonyTime||"11:00", reception=d.receptionTime||"18:00";
+   const [y,m,day]=date.split("-"); const dateText=day+"."+m+"."+y;
+   const dateLong=day+" tháng "+Number(m)+" năm "+y;
+   document.querySelectorAll(".date-grid article small").forEach((n,i)=>n.textContent=(i===0?ceremony:reception)+" · "+dateText);
+   document.querySelectorAll(".save-date__day").forEach(n=>n.textContent=day);
+   document.querySelectorAll(".save-date__month").forEach(n=>n.textContent=m);
+   document.querySelectorAll(".save-date__year,.hero__year,.cover-v2__year").forEach(n=>n.textContent=y);
+   document.querySelectorAll(".letter__date").forEach(n=>n.textContent=day+" · "+m+" · "+y);
+   document.querySelectorAll(".letter p").forEach(n=>{if(n.textContent.includes("Ngày 15 tháng 5 năm 2027"))n.textContent=n.textContent.replace("Ngày 15 tháng 5 năm 2027", "Ngày "+dateLong)});
+   const venue=document.querySelector(".location__venue h3"),sub=document.querySelector(".location__venue-sub"),address=document.querySelector(".location__address"),map=document.querySelector(".location__map-button");
+   if(venue&&d.venue)venue.textContent=d.venue;if(sub&&d.venueSub)sub.textContent=d.venueSub;if(address&&d.address)address.textContent=d.address;if(map&&d.mapUrl)map.href=d.mapUrl;
+   const video=document.querySelector(".thankyou-video__embed iframe");if(video&&d.youtubeUrl){let url=d.youtubeUrl.trim();const match=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);if(match)url="https://www.youtube-nocookie.com/embed/"+match[1]+"?rel=0";video.src=url;}
+   if(window.applyWeddingCountdownTarget)window.applyWeddingCountdownTarget(date+"T"+ceremony+":00+07:00");
+  }
+ }
+}catch(e){console.warn("Wedding settings unavailable",e)}
 </script>
 </body>
 </html>
