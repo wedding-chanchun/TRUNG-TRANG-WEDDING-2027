@@ -33,7 +33,7 @@
 .cover-v2__hint{position:absolute;top:86%;left:0;right:0;margin:0;font:500 7px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.28em;color:#987674}
 @media(max-width:700px){
  .cover-v2__card{width:min(91vw,520px)!important;height:min(82svh,800px)!important;max-height:calc(100svh - 54px)!important;border-radius:19px!important}
- .cover-v2__countdown{top:7.5%;width:88%;padding:7px 3px}
+ .cover-v2__countdown{top:4.8%;width:88%;padding:7px 3px}
  .cover-v2__names{top:53%}
  .cover-v2__eyebrow{font-size:9px;margin-bottom:10px}
  .cover-v2__small{margin-bottom:18px;font-size:8px}
@@ -56,3 +56,16 @@
 .cover-v2__ambient{inset:-34px!important;filter:blur(3px)!important;transform:scale(1.12)!important}
 .cover-v2__card{border:0!important;outline:1px solid rgba(255,255,255,.9)!important;outline-offset:-1px!important}
 .cover-v2__art{object-fit:cover!important;object-position:center!important}
+
+/* Refined countdown hierarchy: lift it clear of the TT monogram. */
+.cover-v2__countdown{top:6.2%!important;border-color:rgba(169,132,96,.42)!important;background:rgba(255,249,242,.56)!important}
+.cover-v2__countdown-label{color:#8b735b!important}
+.cover-v2__timer strong{color:#a16f58!important}
+.cover-v2__timer small{color:#927d68!important}
+.cover-v2__timer i{color:#b58a78!important}
+@media(max-width:700px){
+ .cover-v2__countdown{top:4.2%!important}
+}
+@media(max-height:700px){
+ .cover-v2__countdown{top:3.5%!important}
+}
